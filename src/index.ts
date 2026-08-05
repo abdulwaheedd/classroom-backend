@@ -3,7 +3,8 @@ import subjectsRouter from "./routes/subjects"
 import cors from "cors"
 const app = express()
 const port = 8000
-
+if (!process.env.FRONTEND_URL)
+  throw new Error("FRONTEND_URL is not defined in the environment variables")
 app.use(
   cors({
     origin: process.env.FRONTEND_URL,
