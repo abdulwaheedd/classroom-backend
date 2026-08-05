@@ -1,0 +1,11 @@
+import { defineConfig } from "drizzle-kit"
+export default defineConfig({
+  out: "./drizzle",
+  dialect: "postgresql",
+  schema: "./src/schema/index.ts",
+  dbCredentials: {
+    url:
+      process.env.DATABASE_URL ||
+      "postgresql://postgres:admin@localhost:5432/university?schema=public",
+  },
+})
