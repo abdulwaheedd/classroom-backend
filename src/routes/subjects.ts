@@ -6,22 +6,24 @@ const router = express.Router()
 router.get("/", async (req, res) => {
   const { search, department, page = 1, limit = 10 } = req.query
   //console.log(search)
-  const currentPage = Math.max(1, +page)
-  const limitPerPage = Math.max(1, +limit)
+  const currentPage = Math.max(1, parseInt(String(page), 10) || 1)
+  const limitPerPage = Math.max(parseInt(String(limit), 10) || 10, 100)
   const offset = (currentPage - 1) * limitPerPage
   const filterConditions = []
   //if search query exists,filter by subject name or code using ilike for case-insensitive search
   if (search) {
+    const searchPattern = `%${String(search).replace(/[%_]/g, "\\$&")}%`
     filterConditions.push(
       or(
-        ilike(subjects.name, `%${search}%`),
-        ilike(subjects.code, `%${search}%`),
+        ilike(subjects.name, searchPattern),
+        ilike(subjects.code, searchPattern),
       ),
     )
   }
   //if department filter exists,filter by deparment name
   if (department) {
-    filterConditions.push(ilike(departments.name, `%${department}%`))
+    const deptPattern = `%${String(department).replace(/[%_]/g, "\\$&")}%`
+    filterConditions.push(ilike(departments.name, deptPattern))
   }
   //Combine all filter conditions using 'and' operator
   const whereClause =
