@@ -48,7 +48,7 @@ router.get("/", async (req, res) => {
     .limit(limitPerPage)
 
   res.status(200).json({
-    subjects: subjectsList,
+    data: subjectsList,
     pagination: {
       page: currentPage,
       limit: limitPerPage,
