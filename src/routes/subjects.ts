@@ -1,6 +1,7 @@
 import express from "express"
-import { departments, subjects } from "../schema"
+import { departments, subjects } from "../db/schema/app"
 import { and, eq, getTableColumns, ilike, or, sql } from "drizzle-orm"
+//import { setTimeout } from "node:timers/promises"
 import { db } from "../db"
 const router = express.Router()
 router.get("/", async (req, res) => {
@@ -46,7 +47,7 @@ router.get("/", async (req, res) => {
     .where(whereClause)
     .offset(offset)
     .limit(limitPerPage)
-
+  //await setTimeout(3000)
   res.status(200).json({
     data: subjectsList,
     pagination: {

@@ -2,6 +2,8 @@ import express from "express"
 import subjectsRouter from "./routes/subjects"
 import cors from "cors"
 import securityMiddleware from "./middleware/security"
+import { toNodeHandler } from "better-auth/node"
+import { auth } from "./lib/auth"
 const app = express()
 const port = 8000
 if (!process.env.FRONTEND_URL)
@@ -14,8 +16,11 @@ app.use(
   }),
 )
 
+app.all("/api/auth/{*splat}", toNodeHandler(auth))
+
 app.use(express.json())
-app.use(securityMiddleware)
+//app.use(securityMiddleware)
+
 app.use("/api/subjects", subjectsRouter)
 
 app.get("/", (_req, res) => {

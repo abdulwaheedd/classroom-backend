@@ -10,7 +10,7 @@ const securityMiddleware = async (
   next: NextFunction,
 ) => {
   // If NODE_ENV is TEST, skip security middleware
-  if (process.env.NODE_ENV === "test") {
+  if (process.env.ARJET_ENV === "test") {
     return next()
   }
 
